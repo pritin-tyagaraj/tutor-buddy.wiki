@@ -1,3 +1,20 @@
+# addStudentToBatch
+* Creates a new entry in the students table
+* Creates an entry in the mapping table to map student to batch
+```sql
+CREATE DEFINER=`root`@`%` PROCEDURE `addStudentToBatch`(IN batchId INT(11), IN firstName VARCHAR(255), IN lastName VARCHAR(255), IN phone VARCHAR(255), IN email VARCHAR(255), OUT createdStudentId INT(11))
+BEGIN
+	START TRANSACTION;
+		-- Create a new student entry
+		INSERT INTO `students` (first_name, last_name, phone, email, verified) VALUES (firstName, lastName, phone, email, 0);
+        SET createdStudentId = LAST_INSERT_ID();
+        
+        -- Create a new mapping entry to map batch and student. 
+		INSERT INTO `batch_student_map` (batch_id, student_id) VALUES (batchId, LAST_INSERT_ID());
+    COMMIT;
+END
+```
+---
 # deleteBatch
 * Deletes the specified batch
 * All batch->student mappings for this batch are deleted.
