@@ -27,7 +27,7 @@ BEGIN
 
 
 	START TRANSACTION;
-		-- For each student in this batch, check if the student belongs to any other batch. If no, then delete the student from the 'students' table.
+	-- For each student in this batch, check if the student belongs to any other batch. If no, then delete the student from the 'students' table.
         OPEN cursor_studentsNotInOtherBatches;
         batchStudentsLoop: LOOP
 	    FETCH cursor_studentsNotInOtherBatches INTO eachBatchStudent;
@@ -39,7 +39,7 @@ BEGIN
         END LOOP;
 	
         -- Delete all batch->student mappings for this batch
-		DELETE FROM batch_student_map WHERE batch_id = batchId;
+	DELETE FROM batch_student_map WHERE batch_id = batchId;
         
 	-- Delete the batch
         DELETE FROM batches WHERE id = batchId;
