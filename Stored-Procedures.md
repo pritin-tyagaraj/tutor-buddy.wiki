@@ -41,7 +41,7 @@ BEGIN
         -- Delete all batch->student mappings for this batch
 		DELETE FROM batch_student_map WHERE batch_id = batchId;
         
-		-- Delete the batch
+	-- Delete the batch
         DELETE FROM batches WHERE id = batchId;
     COMMIT;
 END
