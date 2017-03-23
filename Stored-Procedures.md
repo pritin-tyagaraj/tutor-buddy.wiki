@@ -20,7 +20,7 @@ BEGIN
 
 			(SELECT student_id
 			FROM batch_student_map
-			WHERE batch_id = 41) AS b
+			WHERE batch_id = batchId) AS b
 
 			WHERE a.student_id = b.student_id;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET studentIteratorDone = TRUE;
