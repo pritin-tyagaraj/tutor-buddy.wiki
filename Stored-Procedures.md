@@ -1,6 +1,7 @@
 # deleteBatch
 * Deletes the specified batch
-* All batch->student mappings for this batch are also deleted.
+* All batch->student mappings for this batch are deleted.
+* All tutor->batch mappings for this batch are deleted.
 * If the batch has students that do not belong to any other batch, the 'students' table entries for these students are also deleted.
 ```sql
 CREATE DEFINER=`root`@`%` PROCEDURE `deleteBatch`(IN batchId INT(11) )
@@ -41,6 +42,9 @@ BEGIN
         -- Delete all batch->student mappings for this batch
 	DELETE FROM batch_student_map WHERE batch_id = batchId;
         
+        -- Delete the tutor->batch mappings for this batch
+        DELETE FROM tutor_batch_map WHERE batch_id = batchId;
+
 	-- Delete the batch
         DELETE FROM batches WHERE id = batchId;
     COMMIT;
