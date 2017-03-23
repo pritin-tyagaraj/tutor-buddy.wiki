@@ -6,9 +6,9 @@
 CREATE DEFINER=`root`@`%` PROCEDURE `deleteBatch`(IN batchId INT(11) )
 BEGIN
 	DECLARE eachBatchStudent INT;
-    DECLARE studentIteratorDone INT DEFAULT FALSE;
+        DECLARE studentIteratorDone INT DEFAULT FALSE;
     
-    -- Find all students that belong to the batch being deleted and belong to no other batch. Such students need to be removed from the 'students' table as well as these records are no longer referenced anywhere else.
+        -- Find all students that belong to the batch being deleted and belong to no other batch. Such students need to be removed from the 'students' table as well as these records are no longer referenced anywhere else.
 	DECLARE cursor_studentsNotInOtherBatches CURSOR FOR
 		SELECT a.student_id FROM
 			(SELECT student_id
@@ -23,17 +23,17 @@ BEGIN
 			WHERE batch_id = batchId) AS b
 
 			WHERE a.student_id = b.student_id;
-    DECLARE CONTINUE HANDLER FOR NOT FOUND SET studentIteratorDone = TRUE;
+        DECLARE CONTINUE HANDLER FOR NOT FOUND SET studentIteratorDone = TRUE;
 
 
 	START TRANSACTION;
 		-- For each student in this batch, check if the student belongs to any other batch. If no, then delete the student from the 'students' table.
         OPEN cursor_studentsNotInOtherBatches;
         batchStudentsLoop: LOOP
-			FETCH cursor_studentsNotInOtherBatches INTO eachBatchStudent;
+	    FETCH cursor_studentsNotInOtherBatches INTO eachBatchStudent;
             IF studentIteratorDone THEN
-				LEAVE batchStudentsLoop;
-			END IF;
+	   	LEAVE batchStudentsLoop;
+	    END IF;
             
             DELETE FROM students WHERE id = eachBatchStudent;
         END LOOP;
