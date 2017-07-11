@@ -17,6 +17,14 @@
 6. Copy schema from productive DB to local test DB if desired
 
 # Command Line Actions
+## Run locally
+1. Start the DB `mysql.server start`
+2. Start the Node.js app `export RDS_USERNAME=root&& export RDS_PASSWORD=<DB_PASSWORD>&& RDS_HOSTNAME=localhost&& RDS_PORT=3306&& export FB_APP_ID=<FB_TEST_APP_ID>&& export FB_APP_SECRET=<FB_TEST_APP_SECRET>&& npm start`
+
+## Test locally
+1. Start the DB `mysql.server start`
+2. Run the tests `export RDS_USERNAME=root&& export RDS_PASSWORD=<DB_PASSWORD>&& RDS_HOSTNAME=localhost&& RDS_PORT=3306&& export FB_APP_ID=<FB_TEST_APP_ID>&& export FB_APP_SECRET=<FB_TEST_APP_SECRET>&& npm test`
+
 ## AWS EBS
 ### Install CLI
 `pip install --upgrade --user awsebcli`
