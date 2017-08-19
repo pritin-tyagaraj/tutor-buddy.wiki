@@ -27,7 +27,7 @@
 
 ## AWS EBS
 ### Install CLI
-`pip install --upgrade --user awsebcli`
+`brew install awsebcli`
 
 ### Init
 `eb init`
